@@ -1,42 +1,31 @@
 ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
 
-# Tiny Tapeout Verilog Project Template
+# Plant Emulator: emulador de planta de primer orden en silicio
 
-- [Read the documentation for project](docs/info.md)
+Proyecto del IEEE Open Silicon Bootcamp 2026 (Tiny Tapeout, GF 26c).
 
-## What is Tiny Tapeout?
+- [Documentación del proyecto](docs/info.md)
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+## Qué hace
 
-To learn more and get started, visit https://tinytapeout.com.
+Emula en hardware un sistema de primer orden, el equivalente de un RC pasivo:
 
-## Set up your Verilog project
+    y[n+1] = y[n] + (x[n] - y[n]) / 2^k      con k = 1..8
 
-1. Add your Verilog files to the `src` folder.
-2. Edit the [info.yaml](info.yaml) and update information about your project, paying special attention to the `source_files` and `top_module` properties. If you are upgrading an existing Tiny Tapeout project, check out our [online info.yaml migration tool](https://tinytapeout.github.io/tt-yaml-upgrade-tool/).
-3. Edit [docs/info.md](docs/info.md) and add a description of your project.
-4. Adapt the testbench to your design. See [test/README.md](test/README.md) for more information.
+El chip genera su propio escalón, así que no necesita generador de funciones. La respuesta sale en 8 bits por `uo_out`, y se puede comparar contra MATLAB (`step`, `c2d`).
 
-The GitHub action will automatically build the ASIC files using [LibreLane](https://www.zerotoasiccourse.com/terminology/librelane/).
+## Pines principales
 
-## Enable GitHub actions to build the results page
+- `ui[2:0]`: K (constante de tiempo)
+- `ui[3]`: escalón manual
+- `ui[7:4]`: velocidad de muestreo
+- `uio[1:0]`: amplitud del escalón
+- `uo[7:0]`: respuesta y
 
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
+## Autora
 
-## Resources
+Fatima Hernandez, Ingeniería Mecatrónica, ITAP.
 
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
+## Qué es Tiny Tapeout
 
-## What next?
-
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+Tiny Tapeout es un proyecto educativo que facilita fabricar diseños digitales y analógicos en un chip real. Más información en https://tinytapeout.com.
